@@ -1,13 +1,28 @@
-# Spotter Freight Rate Prediction - ML Assessment
+# Freight rate prediction | Spotter ML assessment
 
-This repository contains my solution for the Spotter Machine Learning Engineer assessment. The objective is to predict spot market truckload freight rates (`posted_rate`) based on load attributes such as origin/destination cities, distance, equipment type, weight, and date information.
+How closely can a model estimate what a truckload will cost next month? I compared multiple model configurations on historical shipments, keeping the last two months separate for evaluation.
 
----
+**Tuning CatBoost reduced mean absolute error by $10.10 per load (7.05%)**, from $143.18 to $133.09. This measures prediction error, not freight cost savings.
+
+[Watch the three-minute walkthrough](https://www.loom.com/share/6eec4905e5c8425fa58c7406c1f4b84d) · [Compare models](#6-model-comparison--results) · [Run locally](#7-how-to-run-the-project)
+
+| Stage | Data | Purpose |
+| --- | --- | --- |
+| Train | January–August 2025 | Fit preprocessing and candidate models on earlier loads. |
+| Evaluate | September–October 2025 | Compare predictions against posted rates on later shipments. |
+| Select | Holdout results | Tuned CatBoost had the lowest mean absolute error at $133.09 per load. |
+| Predict | 12,000 unlabeled loads | Estimate rates for November and December without using these rows for evaluation. |
+
+## December route forecast
+
+![Daily rate estimates for Lexington to Fort Wayne](scorer_results/candidate_december.png)
+
+The route, equipment and weight stay fixed across 31 dates. This chart shows how the predicted rate varies by date. The performance metrics below come from the labeled holdout, not the December forecast.
 
 ## 1. Project Overview
 
 The project deliverables include:
-- **Video Walkthrough**: 🎥 [**Watch the 3-Minute Loom Walkthrough**](https://www.loom.com/share/6eec4905e5c8425fa58c7406c1f4b84d)
+
 - **Validation Predictions (`validation_predictions.csv`)**: Predictions for the 12,000 unlabeled loads in `data/validation.csv` (`TE-000001` to `TE-012000`).
 - **December Rate Predictions (`december_chart_inputs.csv`)**: 31-day forecast for a fixed Lexington → Fort Wayne corridor in December 2025.
 - **Assessment Report (`report.pdf`)**: Technical report summarizing data exploration, validation strategy, model benchmarks, and the generated December rate chart.
@@ -126,7 +141,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-*(If PowerShell script execution is restricted, run: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first)*
+
 
 **macOS / Linux:**
 ```bash
